@@ -1,6 +1,6 @@
 FROM ubuntu
 
-ENV REACT_APP_BACKEND_URL="http://localhost:8080"
+#ENV REACT_APP_BACKEND_URL="http://localhost:8000"
 
 
 WORKDIR /myapp
@@ -10,7 +10,10 @@ RUN apt install -y curl
 RUN curl -sL https://deb.nodesource.com/setup_16.x | bash
 RUN apt install -y nodejs
 
-COPY 1_12 .
+COPY ./1_12 .
+
+ARG REACT_APP_BACKEND_URL
+ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
 
 RUN npm install
 RUN npm run build
